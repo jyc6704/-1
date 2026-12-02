@@ -1,0 +1,24 @@
+{
+  "version": "pair-curve-1.0",
+  "frozen_local_date": "2026-12-01",
+  "task": "B",
+  "split_for_fits_and_widths": "validation",
+  "fit_grid": "Targets 0, 0.25, ..., 5 actual recovery epochs. Select nearest observed actual epoch per path, breaking ties toward the lower step and deduplicating steps. Equal weight per selected observation. Evaluate the formula at actual observed times.",
+  "forecast_grid": "Targets 5.25, 5.50, ..., 20. Same nearest-observation rule, at t>5 only. Score a full-horizon forecast only if the complete 20-epoch validation trajectory is present. No retuning on forecast observations.",
+  "response": "Q fraction in [0,1]; RMSE and changes reported in Q percentage points.",
+  "candidates": {
+    "constant": "mean of training Q, bounded [0,1]",
+    "logarithmic": "a + b log(1+t), 0<=a<=1 and b>=0. Do not clip forecasts. Count out-of-range observations and report peak overshoot.",
+    "reciprocal": "L - A/(1+k*t)",
+    "exponential": "L - A*exp(-k*t)"
+  },
+  "saturating_solver": "For fixed k solve convex least-squares exactly over 0<=L-A<=L<=1, testing the triangle interior and its three edges. Search k on 121 log-spaced grid points between 1e-6 and 1e4 (epoch^-1), refine all strict local minima in log space, and compare to both endpoints. Record edge/unidentified k and solver failures.",
+  "fit_metric_tie": "Within 0.01 Q percentage points of minimum RMSE counts as a practical tie; report all tied candidates separately for training and forecast. No unique winner in ties. Distinct models can make indistinguishable forecasts. Preserve failed candidates and exclude them from ranking.",
+  "flat_train": "Training-grid Q range <=0.10 Q percentage points. Flag poor identification, including k-boundary or A<=1e-8 cases.",
+  "late_width": "For each epoch j=11..20, fit OLS intercept and actual time slope to *every* recovery step in (j-1,j]. Pool disjoint residuals across these ten epochs within path. Linear-interpolated P95 minus P5 multiplied by 100. Also report raw Q min/max/range and P95-P5 and epochwise slopes. No width before complete epoch 20.",
+  "paired": "Within each pair/dataset/seed/exposure subtract the same-seed neutral p=.50 result; then subtract the corresponding contrast of pair 3,8. For exposure 32-4 compare within pair/dataset/p/seed. Label nonmonotonicity only if all 5 exposure levels are observed and at least one strictly increasing and one strictly decreasing adjacent change are present; threshold for sign is 1e-10 pp.",
+  "group_statistics": "Condition mean, sample SD (ddof=1), effective n and seed 42/43/44 values. Same-direction comparisons are descriptive complete-condition counts across the pairs in separate columns with positive, negative, zero and insufficient coverage counts; no formal equivalence test. Each model-fit score uses observations within one trajectory and does not imply independent replications.",
+  "early_budgets": "Use common sample budgets 1024, 2048, 4096; actual last observation at or below budget, report step, used samples, actual epoch, gap and Q minus Q0. For pair/dataset comparisons report first-epoch endpoint as its own measure.",
+  "plots": "Q0 and delta-Q1 use separate heatmaps with common color scale across pair/dataset panels in each metric. Plot missing cells as missing. Show raw grid observations, model fits and late residuals for fixed seed42,E4,p=.99 for all observed pairs/datasets; export curve and residual values for all paths. Epoch10/20 test is endpoint-only.",
+  "partially_observed": "An initial 5 epoch curve has valid 0-5 fit, Q0, Q1, Q5 and common early budgets. Mark Q10/Q20 and withheld fit measures unavailable unless those epochs were observed. Keep history-based diagnostics separately from complete cohorts."
+}

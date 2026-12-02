@@ -1,0 +1,15 @@
+﻿dataset,split,metric,state,conditions,total_conditions
+emnist_digits,test,biased_minus_neutral_Q0_pct,all_negative,15,15
+emnist_digits,test,biased_minus_neutral_delta_Q1_pp,insufficient,15,15
+emnist_digits,test,biased_minus_neutral_late_width_pp,insufficient,15,15
+emnist_digits,validation,biased_minus_neutral_Q0_pct,all_negative,15,15
+emnist_digits,validation,biased_minus_neutral_delta_Q1_pp,all_positive,15,15
+emnist_digits,validation,biased_minus_neutral_late_width_pp,all_positive,9,15
+emnist_digits,validation,biased_minus_neutral_late_width_pp,mixed_or_zero,6,15
+mnist,test,biased_minus_neutral_Q0_pct,all_negative,15,15
+mnist,test,biased_minus_neutral_delta_Q1_pp,insufficient,15,15
+mnist,test,biased_minus_neutral_late_width_pp,insufficient,15,15
+mnist,validation,biased_minus_neutral_Q0_pct,all_negative,15,15
+mnist,validation,biased_minus_neutral_delta_Q1_pp,all_positive,15,15
+mnist,validation,biased_minus_neutral_late_width_pp,all_positive,6,15
+mnist,validation,biased_minus_neutral_late_width_pp,mixed_or_zero,9,15

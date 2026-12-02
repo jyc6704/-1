@@ -1,0 +1,45 @@
+{
+  "version": "pair_extension_v1",
+  "specification_sha256": "827a809ef1080d133681a5cb710288dbf34a1b69cdd3d6acd2215f510921bd7d",
+  "binary_parent_protocol_sha256": "c0e1ad994490986cdee1c6c51c7af718b30b0873da5d6688b7e1669b0fc7e645",
+  "digits": [
+    "38",
+    "12",
+    "49"
+  ],
+  "binary_color_ids": [
+    3,
+    8
+  ],
+  "binary_target_indices": [
+    0,
+    1
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "datasets": [
+    "mnist",
+    "emnist_digits"
+  ],
+  "evaluation": {
+    "B": "full validation step 0 and every recovery update; official test 0,5,10,20",
+    "T0": "14 historical validation observations; test at 0 and 10",
+    "T1": "24 validation observations: 0, nearest quarter/half/three-quarters, and epochs 1..20; test 0,5,10,20"
+  },
+  "analysis_criteria": "curve_analysis/criteria.json",
+  "analysis_criteria_sha256": "fcf42d1e0039cfae87e5581ab156aef34fcd5712b8c37e5863bc2b96e67988ed",
+  "tasks": {
+    "B": 360,
+    "Bx": 15,
+    "P0": 3,
+    "P0x": 3,
+    "P1": 27,
+    "T0": 30,
+    "T1": 36
+  },
+  "expected_keys": 474,
+  "manifest_sha256": "9b3ab4fcc36c8a5fdf6b21646b11fb0ea7411f4459d5b1a969a367c0b1e729cb"
+}
