@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this research software with the commit URL used in the report."
+title: "Color-bias exposure and recovery in CNN digit classification"
+authors:
+  - family-names: "Lee"
+    given-names: "Wonjun"
+  - family-names: "Jung"
+    given-names: "Yuchan"
+repository-code: "https://github.com/jyc6704/-1"
+type: software
