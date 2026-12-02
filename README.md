@@ -17,6 +17,7 @@ python verify_report.py --archive CNN_관측자료_T1.zip
 | 연구 단계 | 코드와 근거 |
 |---|---|
 | 초기 노출·회복 및 기존 10종 실험 | 루트의 `pilot.py`, `recovery_experiment.py`, `experiment.py`. 기존 사용법은 [초기 실험 안내](docs/historical-experiments.md)와 [10종 실험 설계](EXPERIMENT.md)에 있다. |
+| 다른 숫자쌍의 예비·10월 실험 | `pair_extension_v1/evidence_inventory/pilot_path.py`와 `bx_path.py`가 초기 프로토콜과 같은 조건의 실행을 담당한다. 각 프로그램의 `--help`에서 데이터·캐시·출력 인자를 확인할 수 있다. |
 | 학교 GPU 이진 본실험 | `pair_extension_v1/production/worker.py`가 새 숫자쌍의 조건별 학습과 기존 3·8 체크포인트 연장을 수행한다. `binary/pair_core.py`가 분할과 두 색 평가를, `binary/legacy/`가 기존 학습 구현을 제공한다. |
 | 추가 10종 실험 | `pair_extension_v1/tenclass/run.py`에서 시작한다. `engine.py`에 학습·평가 루프, `design.py`에 분할과 색 배정이 있다. |
 | 곡선 및 후기 변동 | `pair_extension_v1/curve_analysis/criteria.json`은 구간과 비교 기준, `models.py`는 후보 함수, `analyze.py`는 이진 곡선과 후기 폭의 분석 코드다. `evidence/`에 조건별 집계표가 있다. 보고서의 함수 비교는 저장한 후보 중 역수형과 지수형 두 개를 대상으로 한다. |
@@ -30,6 +31,7 @@ Python 3.11 이상에서 아래 명령을 실행한다. 압축 해제 디렉터�
 python -m pip install numpy pandas scipy matplotlib
 python -m zipfile -e CNN_관측자료_B.zip observations
 python pair_extension_v1/curve_analysis/analyze.py --observations observations --output analysis_output
+python pair_extension_v1/tenclass/report_curves.py CNN_관측자료_B.zip --csv tenclass_fits.csv
 ```
 
 ## 학습 환경과 10종 실행 예시
