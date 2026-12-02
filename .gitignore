@@ -17,3 +17,7 @@ experiment_results/**/*.lock
 experiment_results/**/.experiment.lock
 experiment_results/smoke*/
 experiment_results/test*/
+
+/tmp/
+/pair_extension_v1/results/
+/pair_extension_v1/operations/
